@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using System.Web.Routing;
             
 using DevExpress.Web.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace ReportForQueryExample {
     // Note: For instructions on enabling IIS6 or IIS7 classic mode, 
@@ -20,7 +21,7 @@ namespace ReportForQueryExample {
 System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             MVCxWebDocumentViewer.StaticInitialize();
 
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize((ex, message) => System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex));
+            DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(builder => builder.AddDebug()));
             AreaRegistration.RegisterAllAreas();
 
             GlobalConfiguration.Configure(WebApiConfig.Register);

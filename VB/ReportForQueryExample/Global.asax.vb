@@ -3,6 +3,7 @@
 Imports System.Web.Http
         
 Imports DevExpress.Web.Mvc
+Imports Microsoft.Extensions.Logging
 
 Public Class MvcApplication
     Inherits System.Web.HttpApplication
@@ -11,9 +12,7 @@ Public Class MvcApplication
         DevExpress.XtraReports.Web.WebDocumentViewer.Native.WebDocumentViewerBootstrapper.SessionState = System.Web.SessionState.SessionStateBehavior.Default
         System.Net.ServicePointManager.SecurityProtocol = System.Net.ServicePointManager.SecurityProtocol Or System.Net.SecurityProtocolType.Tls12
         MVCxWebDocumentViewer.StaticInitialize()
-        DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(Sub(ex, message)
-                                                                               System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex)
-                                                                           End Sub)
+        DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(Sub(builder) builder.AddDebug()))
         AreaRegistration.RegisterAllAreas()
    
         GlobalConfiguration.Configure(AddressOf WebApiConfig.Register)
